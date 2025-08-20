@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>Hue Mirroring</title>
+    <link rel="stylesheet" href="tailwind.css">
+    <link rel="stylesheet" href="popup.css">
+    <style>
+        /* Copy theme styles from popup.html for consistency */
+        :root, html[data-theme='dark'] {
+            --bg-main: #1A202C; --bg-secondary: #2D3748; --bg-tertiary: #4A5568;
+            --text-main: #E2E8F0; --text-secondary: #A0AEC0;
+            --accent-primary: #805AD5; --accent-secondary: #5A67D8; --accent-positive: #38A169; --accent-negative: #E53E3E;
+            --border-color: #4A5568; --font-main: sans-serif;
+        }
+        html[data-theme='light'] {
+            --bg-main: #F7FAFC; --bg-secondary: #EDF2F7; --bg-tertiary: #E2E8F0;
+            --text-main: #1A202C; --text-secondary: #4A5568;
+            --accent-primary: #5A67D8; --accent-secondary: #805AD5; --accent-positive: #38A169; --accent-negative: #E53E3E;
+            --border-color: #CBD5E0;
+        }
+        html[data-theme='dracula'] {
+            --bg-main: #282a36; --bg-secondary: #44475a; --bg-tertiary: #6272a4;
+            --text-main: #f8f8f2; --text-secondary: #bd93f9;
+            --accent-primary: #ff79c6; --accent-secondary: #bd93f9; --accent-positive: #50fa7b; --accent-negative: #ff5555;
+            --border-color: #6272a4; --font-main: monospace;
+        }
+        html[data-theme='matrix'] {
+            --bg-main: #000000; --bg-secondary: #0D110D; --bg-tertiary: #0D2A13;
+            --text-main: #00FF41; --text-secondary: #00b32d;
+            --accent-primary: #00FF41; --accent-secondary: #5CFF8B; --accent-positive: #5CFF8B; --accent-negative: #ff0000;
+            --border-color: #00FF41; --font-main: monospace;
+        }
+        html[data-theme='synthwave'] {
+            --bg-main: #261B3E; --bg-secondary: #3A2755; --bg-tertiary: #4A2F6D;
+            --text-main: #F0F0F0; --text-secondary: #00FFFF;
+            --accent-primary: #FF00FF; --accent-secondary: #FFFF00; --accent-positive: #00FFFF; --accent-negative: #FF00FF;
+            --border-color: #FF00FF; --font-main: monospace;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center h-screen" style="background-color: var(--bg-main); color: var(--text-main);">
+    <div class="panel rounded-lg shadow-xl p-8 max-w-lg w-full text-center space-y-6">
+        <h1 class="text-2xl font-bold">Screen Mirroring</h1>
+        <p id="status-text" style="color: var(--text-secondary);">Click the button below to start sharing your screen.</p>
+        <button id="mirror-toggle-btn" class="w-full btn-primary text-white font-semibold py-3 px-4 rounded-md">Start Mirroring</button>
+        <div class="flex items-center justify-center space-x-4 pt-4">
+            <span class="text-sm">Live Color Preview:</span>
+            <div id="mirror-preview" class="w-10 h-10 rounded-full" style="background-color: var(--bg-tertiary); border: 1px solid var(--border-color);"></div>
+        </div>
+    </div>
+    <video id="screen-video" class="hidden"></video>
+    <script src="mirror.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Hue Controller",
+  "version": "1.6.5",
+  "description": "Control your Philips Hue lights directly from your browser.",
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://discovery.meethue.com/*",
+    "http://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "images/icon16.png",
+      "48": "images/icon48.png",
+      "128": "images/icon128.png"
+    }
+  },
+  "icons": {
+      "16": "images/icon16.png",
+      "48": "images/icon48.png",
+      "128": "images/icon128.png"
+  }
+}
+
