@@ -1,146 +1,342 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html data-theme="dracula">
 <head>
     <meta charset="UTF-8">
-    <title>Hue Controller</title>
-    <link rel="stylesheet" href="tailwind.css">
+    <title>Multi-AI Chat</title>
+    <link rel="stylesheet" href="atom-one-dark.min.css">
     <link rel="stylesheet" href="popup.css">
-    <style>
-        :root, html[data-theme='dark'] {
-            --bg-main: #1A202C; --bg-secondary: #2D3748; --bg-tertiary: #4A5568;
-            --text-main: #E2E8F0; --text-secondary: #A0AEC0;
-            --accent-primary: #805AD5; --accent-secondary: #5A67D8; --accent-positive: #38A169; --accent-negative: #E53E3E;
-            --border-color: #4A5568; --font-main: sans-serif;
-        }
-        html[data-theme='light'] {
-            --bg-main: #F7FAFC; --bg-secondary: #EDF2F7; --bg-tertiary: #E2E8F0;
-            --text-main: #1A202C; --text-secondary: #4A5568;
-            --accent-primary: #5A67D8; --accent-secondary: #805AD5; --accent-positive: #38A169; --accent-negative: #E53E3E;
-            --border-color: #CBD5E0;
-        }
-        html[data-theme='dracula'] {
-            --bg-main: #282a36; --bg-secondary: #44475a; --bg-tertiary: #6272a4;
-            --text-main: #f8f8f2; --text-secondary: #bd93f9;
-            --accent-primary: #ff79c6; --accent-secondary: #bd93f9; --accent-positive: #50fa7b; --accent-negative: #ff5555;
-            --border-color: #6272a4; --font-main: monospace;
-        }
-        html[data-theme='matrix'] {
-            --bg-main: #000000; --bg-secondary: #0D110D; --bg-tertiary: #0D2A13;
-            --text-main: #00FF41; --text-secondary: #00b32d;
-            --accent-primary: #00FF41; --accent-secondary: #5CFF8B; --accent-positive: #5CFF8B; --accent-negative: #ff0000;
-            --border-color: #00FF41; --font-main: monospace;
-        }
-        html[data-theme='synthwave'] {
-            --bg-main: #261B3E; --bg-secondary: #3A2755; --bg-tertiary: #4A2F6D;
-            --text-main: #F0F0F0; --text-secondary: #00FFFF;
-            --accent-primary: #FF00FF; --accent-secondary: #FFFF00; --accent-positive: #00FFFF; --accent-negative: #FF00FF;
-            --border-color: #FF00FF; --font-main: monospace;
-        }
-    </style>
 </head>
-<body class="flex flex-col h-screen overflow-hidden" style="width: 800px; height: 600px;">
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="header">
+                <h1 id="app-title">__MSG_appName__</h1>
+                <div class="header-buttons">
+                    <button id="pin-sidebar-btn" class="icon-btn" title="__MSG_pinSidebarTitle__">📌</button>
+                    <button id="donate-btn" class="icon-btn" title="__MSG_donateTitle__">❤️</button>
+                    <button id="clear-chat-btn" class="icon-btn" title="__MSG_clearChatTitle__">🗑️</button>
+                    <button id="settings-btn" class="icon-btn" title="__MSG_settingsTitleBtn__">⚙️</button>
+                </div>
+            </div>
+            
+            <button id="new-chat-btn" class="new-chat-button">__MSG_newChatTitle__</button>
 
-    <!-- Top Menu -->
-    <header class="p-3 flex items-center justify-between shadow-lg flex-shrink-0" style="background-color: var(--bg-secondary); border-bottom: 1px solid var(--border-color);">
-        <div class="flex items-center space-x-4">
-            <h1 class="text-xl font-bold">Hue Controller</h1>
-            <div class="flex items-center space-x-1">
-                <button id="all-on-btn" title="Turn on all" class="btn-secondary text-white font-semibold p-2 rounded-md text-sm">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                </button>
-                <button id="all-off-btn" title="Turn off all" class="btn-secondary text-white font-semibold p-2 rounded-md text-sm">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-                </button>
+            <div class="sidebar-tool-buttons">
+                <button id="export-chats-btn" class="icon-btn" title="__MSG_exportChatsTitle__" aria-label="__MSG_exportChatsTitle__">⤓</button>
+                <button id="import-chats-btn" class="icon-btn" title="__MSG_importChatsTitle__" aria-label="__MSG_importChatsTitle__">⤒</button>
+                <input type="file" id="import-chats-input" accept="application/json,.json" style="display: none;">
             </div>
-        </div>
-        <div class="flex items-center space-x-2">
-            <select id="language-selector" class="rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2" style="background-color: var(--bg-tertiary); color: var(--text-main); border: 1px solid var(--border-color);"></select>
-            <select id="theme-selector" class="rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2" style="background-color: var(--bg-tertiary); color: var(--text-main); border: 1px solid var(--border-color);"></select>
-            <div class="flex items-center space-x-1" title="Font Size">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9.243 3.03a1 1 0 01.727 1.213l-4.243 9.243a1 1 0 01-1.94-.894l4.243-9.243a1 1 0 011.213-.32zM15.243 3.03a1 1 0 01.727 1.213l-4.243 9.243a1 1 0 01-1.94-.894l4.243-9.243a1 1 0 011.213-.32z" clip-rule="evenodd"></path></svg>
-                <input type="range" id="font-size-slider" min="12" max="18" step="1" class="w-20 h-2 rounded-lg appearance-none cursor-pointer" style="background-color: var(--bg-tertiary);">
-                <span id="font-size-value" class="text-xs w-8 text-center">14px</span>
-            </div>
-            <select id="bridge-selector" class="rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2" style="background-color: var(--bg-tertiary); color: var(--text-main); border: 1px solid var(--border-color);"></select>
-            <button id="add-bridge-btn" title="Add New Bridge" class="btn-primary text-white font-semibold p-2 rounded-md text-sm">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-            </button>
-            <button id="find-lights-btn" title="Find New Lights" class="btn-secondary text-white font-semibold p-2 rounded-md text-sm">
-                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-            </button>
-            <button id="touchlink-btn" title="Touchlink Scan" class="btn-secondary text-white font-semibold p-2 rounded-md text-sm">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                  <path fill-rule="evenodd" d="M9.21 2.21a.75.75 0 011.58 0l.33 1.652a.75.75 0 001.108.733l1.556-.692a.75.75 0 01.92.92l-.692 1.556a.75.75 0 00.733 1.108l1.652.33a.75.75 0 010 1.58l-1.652.33a.75.75 0 00-.733 1.108l.692 1.556a.75.75 0 01-.92.92l-1.556-.692a.75.75 0 00-1.108.733l-.33 1.652a.75.75 0 01-1.58 0l-.33-1.652a.75.75 0 00-1.108-.733l-1.556.692a.75.75 0 01-.92-.92l.692-1.556a.75.75 0 00-.733-1.108L2.21 10.79a.75.75 0 010-1.58l1.652-.33a.75.75 0 00.733-1.108L3.904 6.21a.75.75 0 01.92-.92l1.556.692a.75.75 0 001.108-.733l.33-1.652zM10 5.25a4.75 4.75 0 100 9.5 4.75 4.75 0 000-9.5zM10 6.75a3.25 3.25 0 100 6.5 3.25 3.25 0 000-6.5z" clip-rule="evenodd" />
-                </svg>
-            </button>
-            <button id="refresh-btn" title="Refresh Data" class="btn-secondary text-white font-semibold p-2 rounded-md text-sm">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 110 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd" /></svg>
-            </button>
-        </div>
-    </header>
 
-    <!-- Main Content -->
-    <main class="flex-grow flex p-4 gap-4 overflow-hidden">
-        <!-- Left Column: Lists -->
-        <div class="w-1/3 panel rounded-lg shadow-xl flex flex-col overflow-hidden">
-            <div class="p-2 flex-shrink-0">
-                <input type="search" id="search-input" placeholder="Search lights/groups..." class="w-full px-3 py-2 rounded-md focus:outline-none focus:ring-2" style="background-color: var(--bg-tertiary); color: var(--text-main); border: 1px solid var(--border-color);">
+            <div class="search-wrapper">
+                <input type="text" id="search-chats" placeholder="Search chats..." class="search-input">
             </div>
-            <div class="flex-shrink-0 border-b" style="border-color: var(--border-color);">
-                <nav id="tab-buttons" class="grid grid-cols-4 gap-1 p-1">
-                    <button data-tab="groups" class="tab-button py-2 px-1 text-sm font-medium rounded-md active">Groups</button>
-                    <button data-tab="lights" class="tab-button py-2 px-1 text-sm font-medium rounded-md">Lights</button>
-                    <button data-tab="scenes" class="tab-button py-2 px-1 text-sm font-medium rounded-md">Scenes</button>
-                    <button data-tab="sensors" class="tab-button py-2 px-1 text-sm font-medium rounded-md">Sensors</button>
-                </nav>
-            </div>
-            <div id="tab-content" class="flex-grow p-2 overflow-y-auto">
-                <div id="groups-list" class="space-y-1"></div>
-                <div id="lights-list" class="hidden space-y-1"></div>
-                <div id="scenes-list" class="hidden space-y-1"></div>
-                <div id="sensors-list" class="hidden space-y-1"></div>
-            </div>
-        </div>
+            <ul id="conversation-list"></ul>
 
-        <!-- Center Column: Control Panel -->
-        <div id="control-panel-container" class="w-1/3 panel rounded-lg shadow-xl p-4 flex flex-col overflow-y-auto">
-            <!-- Content generated by JS -->
-        </div>
+            <div id="batch-action-bar" style="display:none;padding:4px 0;gap:6px;align-items:center;font-size:0.82em;">
+                <span id="batch-selected-count">0 selected</span>
+                <button id="batch-delete-btn" style="font-size:0.85em;padding:2px 8px;">Delete</button>
+                <button id="batch-export-btn" style="font-size:0.85em;padding:2px 8px;">Export</button>
+            </div>
 
-        <!-- Right Column: Panels -->
-        <div class="w-1/3 panel rounded-lg shadow-xl p-4 flex flex-col overflow-hidden">
-             <div class="flex-shrink-0 border-b mb-4" style="border-color: var(--border-color);">
-                <nav id="right-panel-tabs" class="grid grid-cols-5 gap-1 p-1">
-                    <button data-panel="effects" class="right-panel-tab py-2 px-1 text-xs font-medium rounded-md active">Effects</button>
-                    <button data-panel="timers" class="right-panel-tab py-2 px-1 text-xs font-medium rounded-md">Timers</button>
-                    <button data-panel="mirror" class="right-panel-tab py-2 px-1 text-xs font-medium rounded-md">Mirroring</button>
-                    <button data-panel="settings" class="right-panel-tab py-2 px-1 text-xs font-medium rounded-md">Settings</button>
-                    <button data-panel="donate" class="right-panel-tab py-2 px-1 text-xs font-medium rounded-md">Donate</button>
-                </nav>
-            </div>
-            <div id="right-panel-content" class="flex-grow overflow-y-auto">
-                <div id="effects-panel"></div>
-                <div id="timers-panel" class="hidden"></div>
-                <div id="mirror-panel" class="hidden"></div>
-                <div id="settings-panel" class="hidden"></div>
-                <div id="donate-panel" class="hidden"></div>
-            </div>
-        </div>
-    </main>
+            <div class="sidebar-options">
+                <div class="form-group">
+                    <label for="theme-select">__MSG_themeLabel__</label>
+                    <select id="theme-select">
+                        <option value="auto">Auto</option>
+                        <option value="dark">__MSG_themeDark__</option>
+                        <option value="light">__MSG_themeLight__</option>
+                        <option value="dracula">Dracula</option>
+                        <option value="synthwave">Synthwave</option>
+                        <option value="matrix">Matrix</option>
+                    </select>
+                </div>
 
-    <!-- Modal -->
-    <div id="modal" class="hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4">
-        <div class="rounded-lg shadow-2xl w-full max-w-md flex flex-col" style="background-color: var(--bg-secondary); max-height: 90vh;">
-            <div class="p-6 pb-4 flex-shrink-0">
-                 <h3 id="modal-title" class="text-xl font-bold"></h3>
+                <div class="form-group">
+                    <label for="language-select">Language</label>
+                    <select id="language-select">
+                        <option value="auto">Auto (Firefox)</option>
+                        <option value="en">English</option>
+                        <option value="sv">Svenska</option>
+                        <option value="de">Deutsch</option>
+                        <option value="es">Español</option>
+                        <option value="fr">Français</option>
+                        <option value="pt_BR">Português (Brasil)</option>
+                        <option value="ru">Русский</option>
+                        <option value="ja">日本語</option>
+                        <option value="zh_CN">中文 (简体)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="font-size-slider">__MSG_fontSizeLabel__</label>
+                    <input type="range" id="font-size-slider" min="10" max="20" value="14">
+                </div>
+
+                <div class="form-group">
+                    <label for="api-select">__MSG_apiProviderLabel__</label>
+                    <select id="api-select"></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="model-select">__MSG_modelLabel__</label>
+                    <div class="model-select-wrapper">
+                        <select id="model-select"></select>
+                        <button id="reload-models-btn" class="icon-btn" title="__MSG_reloadModelsTitle__">🔄</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="inline-label">
+                        <input type="checkbox" id="compare-toggle">
+                        <span>__MSG_compareWithSecondModel__</span>
+                    </label>
+                </div>
+
+                <div id="compare-model-group" class="form-group hidden">
+                    <label for="api-select-2">__MSG_compareApi__</label>
+                    <select id="api-select-2"></select>
+                    <div style="height: 8px;"></div>
+                    <label for="model-select-2">__MSG_compareModel__</label>
+                    <select id="model-select-2"></select>
+                </div>
+
+                <div id="context-window-group" class="form-group hidden"> 
+                    <label for="context-window-input">__MSG_contextWindowLabel__</label>
+                    <input type="number" id="context-window-input" min="0" step="1024" placeholder="__MSG_contextWindowPlaceholder__">
+                </div>
+                
+                <div id="ollama-thinking-group" class="form-group hidden">
+                    <label>
+                        <input type="checkbox" id="ollama-think-checkbox"> 
+                        <span>__MSG_ollamaThinkLabel__</span>
+                    </label>
+                </div>
+                
+                <div id="ollama-options-group" class="form-group hidden">
+                    <label for="ollama-context-window">__MSG_ollamaContextLabel__</label>
+                    <input type="number" id="ollama-context-window" min="0" step="1024">
+                </div>
+
+                <div class="form-group">
+                    <label for="system-prompt">__MSG_systemPromptLabel__</label>
+                    <textarea id="system-prompt" rows="3" placeholder="__MSG_systemPromptPlaceholder__"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <div style="display:flex; gap:6px; align-items:center;">
+                        <label style="margin-bottom:0;">Prompt templates</label>
+                        <button id="save-template-btn" class="icon-btn" title="Save template" style="font-size:0.85em;padding:2px 6px;">💾</button>
+                        <select id="template-select" style="width:auto;flex:1;min-width:0;font-size:0.85em;">
+                            <option value="">— Load —</option>
+                        </select>
+                        <button id="delete-template-btn" class="icon-btn" title="Delete template" style="font-size:0.85em;padding:2px 6px;">🗑️</button>
+                    </div>
+                </div>
+
+                <div class="form-group params-row">
+                    <div style="display:flex; gap:10px;">
+                        <div style="flex:1;">
+                            <label for="temperature-slider">Temperature: <span id="temp-value">1.0</span></label>
+                            <input type="range" id="temperature-slider" min="0" max="2" step="0.1" value="1">
+                        </div>
+                        <div style="flex:1;">
+                            <label for="top-p-slider">Top-P: <span id="top-p-value">1.0</span></label>
+                            <input type="range" id="top-p-slider" min="0" max="1" step="0.05" value="1">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group image-gen-group">
+                    <hr>
+                    <div class="form-group">
+                        <label for="image-api-select">__MSG_imageApiLabel__</label>
+                        <select id="image-api-select"></select>
+                    </div>
+
+                    <div id="generic-image-options-group">
+                        <div class="form-group">
+                            <label for="image-model-select">__MSG_imageModelLabel__</label>
+                            <select id="image-model-select"></select>
+                        </div>
+                
+                        <div class="form-group" id="image-size-group">
+                            <label for="image-size-select">__MSG_imageSizeLabel__</label>
+                            <select id="image-size-select">
+                                <option value="1024x1024">1024x1024 (__MSG_square__)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group hidden" id="image-quality-group"> 
+                            <label for="image-quality-select">__MSG_imageQualityLabel__</label>
+                            <select id="image-quality-select">
+                                <option value="standard">__MSG_standardLabel__</option>
+                                <option value="hd">HD</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group hidden" id="xai-resolution-group">
+                            <label for="xai-resolution-select">__MSG_xaiResolutionLabel__</label>
+                            <select id="xai-resolution-select">
+                                <option value="1k">1k</option>
+                                <option value="2k">2k</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group hidden" id="gemini-resolution-group">
+                            <label for="gemini-resolution-select">__MSG_geminiResolutionLabel__</label>
+                            <select id="gemini-resolution-select">
+                                <option value="512">512</option>
+                                <option value="1K">1K</option>
+                                <option value="2K">2K</option>
+                                <option value="4K">4K</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group hidden" id="gemini-grounding-group">
+                            <label class="inline-label">
+                                <input type="checkbox" id="gemini-google-search-toggle">
+                                <span>__MSG_geminiGoogleSearchLabel__</span>
+                            </label>
+                            <label class="inline-label hidden" id="gemini-image-search-row">
+                                <input type="checkbox" id="gemini-image-search-toggle">
+                                <span>__MSG_geminiImageSearchLabel__</span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-group" id="image-n-group">
+                            <label for="image-count-select">__MSG_imageCountLabel__</label>
+                            <select id="image-count-select">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div id="stable-diffusion-options-group" class="hidden">
+                        <div class="form-group"><label>__MSG_sdSteps__</label><input type="number" id="sd-steps" value="25"></div>
+                        <div class="form-group"><label>__MSG_sdCfg__</label><input type="number" id="sd-cfg-scale" value="7"></div>
+                        <div class="form-group"><label>__MSG_sdWidth__</label><input type="number" id="sd-width" value="512"></div>
+                        <div class="form-group"><label>__MSG_sdHeight__</label><input type="number" id="sd-height" value="512"></div>
+                        <div class="form-group"><label>__MSG_sdSampler__</label><input type="text" id="sd-sampler" value="Euler a"></div>
+                        <div class="form-group"><label>__MSG_sdSeed__</label><input type="number" id="sd-seed" value="-1"></div>
+                        <div class="form-group"><label>__MSG_sdNegative__</label><textarea id="sd-negative-prompt" rows="2"></textarea></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image-prompt">__MSG_imagePromptLabel__</label>
+                        <div class="input-with-button">
+                            <input type="text" id="image-prompt" placeholder="__MSG_imagePromptPlaceholder__">
+                            <button id="generate-image-btn">__MSG_createBtn__</button>
+                        </div>
+                    </div>
+                </div>
+            </div> 
+        </div> 
+
+        <div class="main-content">
+            <div class="chat-toolbar">
+                <div class="chat-toolbar-left">
+                    <button id="collapse-sidebar-btn" class="icon-btn" title="Toggle sidebar">◀</button>
+                    <div id="active-chat-title" class="active-chat-title">__MSG_newChatTitle__</div>
+                    <button id="rename-chat-btn" class="icon-btn" title="__MSG_renameChatTitle__" aria-label="__MSG_renameChatTitle__">✏️</button>
+                    <button id="favorite-chat-btn" class="icon-btn" title="__MSG_favoriteChatTitle__" aria-label="__MSG_favoriteChatTitle__">☆</button>
+                    <button id="export-current-chat-btn" class="icon-btn" title="__MSG_exportCurrentChatTitle__" aria-label="__MSG_exportCurrentChatTitle__">⤓</button>
+                    <button id="retry-last-btn" class="icon-btn" title="__MSG_retryLastPromptTitle__" aria-label="__MSG_retryLastPromptTitle__">↻</button>
+                    <button id="export-pdf-btn" class="icon-btn" title="Export PDF" aria-label="Export PDF">📄</button>
+                    <span id="token-count" style="font-size:0.78em;opacity:0.7;margin-left:8px;"></span>
+                </div>
             </div>
-            <div id="modal-content" class="px-6 pb-4 flex-grow overflow-y-auto" style="color: var(--text-secondary);"></div>
-            <div id="modal-buttons" class="p-6 pt-4 flex justify-end space-x-2 flex-shrink-0"></div>
+            <div id="chat-display"></div>
+
+            <div id="loading-indicator" class="hidden">
+                <div class="spinner"></div>
+                <span>__MSG_thinking__</span>
+            </div>
+
+            <div id="file-previews"></div>
+
+            <div class="input-area">
+                <div class="action-buttons">
+                    <button id="upload-file-btn" class="icon-btn" title="Upload">📎</button>
+                    <input type="file" id="file-input" multiple accept=".py,.txt,.pdf,image/*" style="display: none;">
+                    <button id="screenshot-btn" class="icon-btn" title="Screenshot">📸</button>
+                    <button id="copy-text-btn" class="icon-btn" title="Copy Page">📋</button>
+                    <button id="voice-input-btn" class="icon-btn" title="Voice input">🎤</button>
+                </div>
+
+                <div class="composer-box">
+                    <textarea id="message-input" placeholder="__MSG_messageInputPlaceholder__"></textarea>
+                    <button id="send-btn">__MSG_sendBtn__</button>
+                </div>
+            </div>
         </div>
     </div>
-    
-    <div id="context-menu"></div>
-    
+
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>__MSG_settingsTitle__</h2>
+            <div id="api-keys-container"></div>
+            <div id="ollama-mgmt-section" style="margin-top:1em;padding-top:1em;border-top:1px solid var(--border-color);">
+                <h3 style="margin:0 0 0.5em 0;font-size:1em;">Ollama Models</h3>
+                <div style="display:flex;gap:6px;margin-bottom:0.5em;">
+                    <input type="text" id="ollama-pull-input" placeholder="Model name (e.g. llama3)" style="flex:1;font-size:0.85em;">
+                    <button id="ollama-pull-btn" style="font-size:0.85em;padding:0.4em 0.8em;">Pull</button>
+                </div>
+                <ul id="ollama-model-list" style="list-style:none;padding:0;max-height:150px;overflow-y:auto;font-size:0.85em;"></ul>
+            </div>
+            <button id="save-settings-btn">__MSG_saveBtn__</button>
+        </div>
+    </div>
+
+    <div id="donate-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>__MSG_donateTitle__</h2>
+            <div class="donation-entry">
+                <h3>Bitcoin (BTC)</h3>
+                <p>__MSG_donateBtc__</p>
+                <div class="address-wrapper">
+                    <input type="text" readonly class="donation-address" value="bc1qjssupy8d2kjezex2vl0yk6ekf80zfymj3san39">
+                    <button class="copy-address-btn">__MSG_copyAddress__</button>
+                </div>
+            </div>
+            <div class="donation-entry">
+                <h3>Bitcoin Cash (BCH)</h3>
+                <p>__MSG_donateBch__</p>
+                <div class="address-wrapper">
+                    <input type="text" readonly class="donation-address" value="qz5nska76rkcz85qg64zfy783mdz8ru2gggrwyuzv4">
+                    <button class="copy-address-btn">__MSG_copyAddress__</button>
+                </div>
+            </div>
+            <div class="donation-entry">
+                <h3>Ethereum (ETH)</h3>
+                <p>__MSG_donateEth__</p>
+                <div class="address-wrapper">
+                    <input type="text" readonly class="donation-address" value="0xE41758a4F5c14C31684a3a8F575269c41aA2a965">
+                    <button class="copy-address-btn">__MSG_copyAddress__</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="image-lightbox-modal" class="modal hidden">
+        <div class="image-lightbox-content">
+            <span class="close-btn">&times;</span>
+            <div class="image-lightbox-actions">
+                <button id="lightbox-copy-image-btn">__MSG_copyImageBtn__</button>
+                <button id="lightbox-download-png-btn">__MSG_downloadPngBtn__</button>
+                <button id="lightbox-download-jpg-btn">__MSG_downloadJpgBtn__</button>
+            </div>
+            <img id="image-lightbox-img" alt="Preview">
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script src="loader.js" type="module"></script>
     <script src="popup.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,381 @@
+{
+  "appName": {
+    "message": "Multi-KI Chat Assistent"
+  },
+  "appDesc": {
+    "message": "Chatten Sie mit mehreren KI-Modellen, generieren Sie Bilder und analysieren Sie Inhalte."
+  },
+  "pinSidebarTitle": {
+    "message": "Seitenleiste anheften"
+  },
+  "donateTitle": {
+    "message": "Spenden"
+  },
+  "clearChatTitle": {
+    "message": "Chat leeren"
+  },
+  "settingsTitleBtn": {
+    "message": "Einstellungen"
+  },
+  "settingsTitle": {
+    "message": "Einstellungen"
+  },
+  "newChatTitle": {
+    "message": "Neuer Chat"
+  },
+  "themeLabel": {
+    "message": "Design"
+  },
+  "fontSizeLabel": {
+    "message": "Schriftgröße"
+  },
+  "apiProviderLabel": {
+    "message": "API-Anbieter"
+  },
+  "modelLabel": {
+    "message": "Modell"
+  },
+  "reloadModelsTitle": {
+    "message": "Modelle neu laden"
+  },
+  "contextWindowLabel": {
+    "message": "Kontextfenster"
+  },
+  "contextWindowPlaceholder": {
+    "message": "z.B. 4096"
+  },
+  "ollamaThinkLabel": {
+    "message": "Denkprozess anzeigen"
+  },
+  "ollamaContextLabel": {
+    "message": "Ollama Kontext"
+  },
+  "systemPromptLabel": {
+    "message": "System-Prompt"
+  },
+  "systemPromptPlaceholder": {
+    "message": "Du bist ein hilfreicher Assistent..."
+  },
+  "imageApiLabel": {
+    "message": "Bild-Anbieter"
+  },
+  "imageModelLabel": {
+    "message": "Bild-Modell"
+  },
+  "imageSizeLabel": {
+    "message": "Größe"
+  },
+  "imageQualityLabel": {
+    "message": "Qualität"
+  },
+  "imageCountLabel": {
+    "message": "Anzahl"
+  },
+  "sdSteps": {
+    "message": "Schritte"
+  },
+  "sdCfg": {
+    "message": "CFG Skala"
+  },
+  "sdWidth": {
+    "message": "Breite"
+  },
+  "sdHeight": {
+    "message": "Höhe"
+  },
+  "sdSampler": {
+    "message": "Sampler"
+  },
+  "sdSeed": {
+    "message": "Seed"
+  },
+  "sdNegative": {
+    "message": "Negativer Prompt"
+  },
+  "imagePromptLabel": {
+    "message": "Bild-Prompt"
+  },
+  "imagePromptPlaceholder": {
+    "message": "Beschreibe das Bild..."
+  },
+  "createBtn": {
+    "message": "Erstellen"
+  },
+  "thinking": {
+    "message": "Denkt nach..."
+  },
+  "messageInputPlaceholder": {
+    "message": "Nachricht eingeben..."
+  },
+  "sendBtn": {
+    "message": "Senden"
+  },
+  "saveBtn": {
+    "message": "Speichern"
+  },
+  "donateBtc": {
+    "message": "Bitcoin (BTC) Adresse:"
+  },
+  "donateBch": {
+    "message": "Bitcoin Cash (BCH) Adresse:"
+  },
+  "donateEth": {
+    "message": "Ethereum (ETH) Adresse:"
+  },
+  "copyAddress": {
+    "message": "Kopieren"
+  },
+  "loadingModels": {
+    "message": "Lade Modelle..."
+  },
+  "noModelsFound": {
+    "message": "Keine Modelle gefunden"
+  },
+  "imagePromptMissing": {
+    "message": "Bitte geben Sie einen Bild-Prompt ein."
+  },
+  "apiKeyMissingImage": {
+    "message": "API-Schlüssel erforderlich."
+  },
+  "screenshotTaken": {
+    "message": "Screenshot aufgenommen."
+  },
+  "textCopied": {
+    "message": "$1 Zeichen kopiert."
+  },
+  "textCopyFailed": {
+    "message": "Kopieren fehlgeschlagen."
+  },
+  "getKeyLink": {
+    "message": "Schlüssel holen"
+  },
+  "testBtn": {
+    "message": "Testen"
+  },
+  "testing": {
+    "message": "Teste..."
+  },
+  "testSuccess": {
+    "message": "OK!"
+  },
+  "testError": {
+    "message": "Fehler"
+  },
+  "settingsSaved": {
+    "message": "Gespeichert!"
+  },
+  "confirmDelete": {
+    "message": "Diesen Chat wirklich löschen?"
+  },
+  "confirmClear": {
+    "message": "Chatverlauf wirklich löschen?"
+  },
+  "ollamaUrlLabel": {
+    "message": "Ollama URL"
+  },
+  "sdUrlLabel": {
+    "message": "Stable Diffusion URL"
+  },
+  "ai": {
+    "message": "KI"
+  },
+  "user": {
+    "message": "Benutzer"
+  },
+  "copy": {
+    "message": "Kopieren"
+  },
+  "copied": {
+    "message": "Kopiert"
+  },
+  "errorOccurred": {
+    "message": "Ein Fehler ist aufgetreten"
+  },
+  "apiKeyMissing": {
+    "message": "API-Schlüssel fehlt"
+  },
+  "languageLabel": {
+    "message": "Sprache"
+  },
+  "noModelsAvailable": {
+    "message": "Keine Modelle verfügbar"
+  },
+  "pdfNotSupported": {
+    "message": "PDF wird nicht unterstützt"
+  },
+  "ttsTitle": {
+    "message": "Text-zu-Sprache"
+  },
+  "ttsStopTitle": {
+    "message": "Sprachausgabe stoppen"
+  },
+  "deleteChatTitle": {
+    "message": "Chat löschen"
+  },
+  "unpinSidebarTitle": {
+    "message": "Seitenleiste lösen"
+  },
+  "sdLabels": {
+    "message": "Stable Diffusion Einstellungen"
+  },
+  "compareWithSecondModel": {
+    "message": "Mit einem zweiten Modell vergleichen"
+  },
+  "compareApi": {
+    "message": "API vergleichen"
+  },
+  "compareModel": {
+    "message": "Modell vergleichen"
+  },
+  "themeDark": {
+    "message": "Dunkel"
+  },
+  "themeLight": {
+    "message": "Hell"
+  },
+  "landscape": {
+    "message": "Querformat"
+  },
+  "portrait": {
+    "message": "Hochformat"
+  },
+  "tall": {
+    "message": "Hoch"
+  },
+  "standardLabel": {
+    "message": "Standard"
+  },
+  "compareImagesNotSupportedNotice": {
+    "message": "Hinweis: $PROVIDER$ unterstützt in diesem Modus keine Bildeingaben, daher läuft der Vergleich nur mit dem primären Modell.",
+    "placeholders": {
+      "provider": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportChatsTitle": {
+    "message": "Chats exportieren"
+  },
+  "importChatsTitle": {
+    "message": "Chats importieren"
+  },
+  "renameChatTitle": {
+    "message": "Chat umbenennen"
+  },
+  "renameChatPrompt": {
+    "message": "Neuen Namen für den Chat eingeben:"
+  },
+  "favoriteChatTitle": {
+    "message": "Chat als Favorit markieren"
+  },
+  "unfavoriteChatTitle": {
+    "message": "Favorit entfernen"
+  },
+  "chatRenamed": {
+    "message": "Chatname aktualisiert."
+  },
+  "chatFavorited": {
+    "message": "Chat als Favorit gespeichert."
+  },
+  "chatUnfavorited": {
+    "message": "Favorit entfernt."
+  },
+  "exportCurrentChatTitle": {
+    "message": "Aktuellen Chat exportieren"
+  },
+  "retryLastPromptTitle": {
+    "message": "Letzten Prompt erneut senden"
+  },
+  "noPromptToRetry": {
+    "message": "Kein vorheriger Prompt zum Wiederholen vorhanden."
+  },
+  "retryingLastPrompt": {
+    "message": "Letzter Prompt wird erneut gesendet..."
+  },
+  "modelsReloaded": {
+    "message": "Modelle neu geladen."
+  },
+  "chatsExported": {
+    "message": "Chats exportiert."
+  },
+  "currentChatExported": {
+    "message": "Aktueller Chat exportiert."
+  },
+  "chatsImported": {
+    "message": "$COUNT$ Chat(s) importiert.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidImportFile": {
+    "message": "Ungültige Importdatei."
+  },
+  "xaiResolutionLabel": {
+    "message": "Auflösung (xAI)"
+  },
+  "xaiAspectRatioLabel": {
+    "message": "Seitenverhältnis (xAI)"
+  },
+  "apiErrorPrefix": {
+    "message": "API-Fehler"
+  },
+  "unknownApiError": {
+    "message": "Unbekannter API-Fehler"
+  },
+  "copyMessageBtn": {
+    "message": "Kopieren"
+  },
+  "editPromptBtn": {
+    "message": "Bearbeiten"
+  },
+  "editingPromptNotice": {
+    "message": "Vorheriger Prompt zum Bearbeiten geladen."
+  },
+  "exportFormatPrompt": {
+    "message": "Exportformat wählen: json, md oder txt"
+  },
+  "invalidExportFormat": {
+    "message": "Ungültiges Exportformat."
+  },
+  "geminiResolutionLabel": {
+    "message": "Auflösung (Gemini)"
+  },
+  "geminiAspectRatioLabel": {
+    "message": "Seitenverhältnis (Gemini)"
+  },
+  "geminiGoogleSearchLabel": {
+    "message": "Google-Search-Grounding"
+  },
+  "geminiImageSearchLabel": {
+    "message": "Auch Image Search verwenden"
+  },
+  "copyImageBtn": {
+    "message": "Bild kopieren"
+  },
+  "downloadPngBtn": {
+    "message": "PNG herunterladen"
+  },
+  "downloadJpgBtn": {
+    "message": "JPG herunterladen"
+  },
+  "imageCopied": {
+    "message": "Bild kopiert."
+  },
+  "imageCopyFailed": {
+    "message": "Bild konnte nicht kopiert werden."
+  },
+  "imageDownloaded": {
+    "message": "Bild heruntergeladen."
+  },
+  "imageDownloadFailed": {
+    "message": "Bild konnte nicht heruntergeladen werden."
+  },
+  "square": {
+    "message": "Quadratisch"
+  },
+  "wide": {
+    "message": "Breit"
+  }
+}

@@ -1,0 +1,381 @@
+{
+  "appName": {
+    "message": "Мульти-ИИ Чат Ассистент"
+  },
+  "appDesc": {
+    "message": "Общайтесь с несколькими моделями ИИ, создавайте изображения и анализируйте контент."
+  },
+  "pinSidebarTitle": {
+    "message": "Закрепить боковую панель"
+  },
+  "donateTitle": {
+    "message": "Пожертвовать"
+  },
+  "clearChatTitle": {
+    "message": "Очистить чат"
+  },
+  "settingsTitleBtn": {
+    "message": "Настройки"
+  },
+  "settingsTitle": {
+    "message": "Настройки"
+  },
+  "newChatTitle": {
+    "message": "Новый чат"
+  },
+  "themeLabel": {
+    "message": "Тема"
+  },
+  "fontSizeLabel": {
+    "message": "Размер шрифта"
+  },
+  "apiProviderLabel": {
+    "message": "API Провайдер"
+  },
+  "modelLabel": {
+    "message": "Модель"
+  },
+  "reloadModelsTitle": {
+    "message": "Обновить модели"
+  },
+  "contextWindowLabel": {
+    "message": "Контекстное окно"
+  },
+  "contextWindowPlaceholder": {
+    "message": "напр. 4096"
+  },
+  "ollamaThinkLabel": {
+    "message": "Показать ход мыслей"
+  },
+  "ollamaContextLabel": {
+    "message": "Контекст Ollama"
+  },
+  "systemPromptLabel": {
+    "message": "Системный промпт"
+  },
+  "systemPromptPlaceholder": {
+    "message": "Ты полезный ассистент..."
+  },
+  "imageApiLabel": {
+    "message": "Провайдер изображений"
+  },
+  "imageModelLabel": {
+    "message": "Модель изображений"
+  },
+  "imageSizeLabel": {
+    "message": "Размер"
+  },
+  "imageQualityLabel": {
+    "message": "Качество"
+  },
+  "imageCountLabel": {
+    "message": "Количество"
+  },
+  "sdSteps": {
+    "message": "Шаги (Steps)"
+  },
+  "sdCfg": {
+    "message": "Шкала CFG"
+  },
+  "sdWidth": {
+    "message": "Ширина"
+  },
+  "sdHeight": {
+    "message": "Высота"
+  },
+  "sdSampler": {
+    "message": "Сэмплер"
+  },
+  "sdSeed": {
+    "message": "Сид (Seed)"
+  },
+  "sdNegative": {
+    "message": "Негативный промпт"
+  },
+  "imagePromptLabel": {
+    "message": "Промпт для изображения"
+  },
+  "imagePromptPlaceholder": {
+    "message": "Опишите изображение..."
+  },
+  "createBtn": {
+    "message": "Создать"
+  },
+  "thinking": {
+    "message": "Думает..."
+  },
+  "messageInputPlaceholder": {
+    "message": "Введите сообщение..."
+  },
+  "sendBtn": {
+    "message": "Отправить"
+  },
+  "saveBtn": {
+    "message": "Сохранить"
+  },
+  "donateBtc": {
+    "message": "Bitcoin (BTC) адрес:"
+  },
+  "donateBch": {
+    "message": "Bitcoin Cash (BCH) адрес:"
+  },
+  "donateEth": {
+    "message": "Ethereum (ETH) адрес:"
+  },
+  "copyAddress": {
+    "message": "Копировать"
+  },
+  "loadingModels": {
+    "message": "Загрузка моделей..."
+  },
+  "noModelsFound": {
+    "message": "Модели не найдены"
+  },
+  "imagePromptMissing": {
+    "message": "Пожалуйста, введите описание изображения."
+  },
+  "apiKeyMissingImage": {
+    "message": "Требуется API ключ для этого провайдера."
+  },
+  "screenshotTaken": {
+    "message": "Скриншот создан и прикреплен."
+  },
+  "textCopied": {
+    "message": "Скопировано $1 символов со страницы."
+  },
+  "textCopyFailed": {
+    "message": "Не удалось скопировать текст."
+  },
+  "getKeyLink": {
+    "message": "Получить ключ"
+  },
+  "testBtn": {
+    "message": "Тест"
+  },
+  "testing": {
+    "message": "Тестирование..."
+  },
+  "testSuccess": {
+    "message": "ОК!"
+  },
+  "testError": {
+    "message": "Ошибка"
+  },
+  "settingsSaved": {
+    "message": "Настройки сохранены!"
+  },
+  "confirmDelete": {
+    "message": "Вы уверены, что хотите удалить этот чат?"
+  },
+  "confirmClear": {
+    "message": "Вы уверены, что хотите очистить историю?"
+  },
+  "ollamaUrlLabel": {
+    "message": "Ollama URL"
+  },
+  "sdUrlLabel": {
+    "message": "Stable Diffusion URL"
+  },
+  "ai": {
+    "message": "ИИ"
+  },
+  "user": {
+    "message": "Пользователь"
+  },
+  "copy": {
+    "message": "Копировать"
+  },
+  "copied": {
+    "message": "Скопировано"
+  },
+  "errorOccurred": {
+    "message": "Произошла ошибка"
+  },
+  "apiKeyMissing": {
+    "message": "Отсутствует API-ключ"
+  },
+  "languageLabel": {
+    "message": "Язык"
+  },
+  "noModelsAvailable": {
+    "message": "Нет доступных моделей"
+  },
+  "pdfNotSupported": {
+    "message": "PDF не поддерживается"
+  },
+  "ttsTitle": {
+    "message": "Озвучивание текста"
+  },
+  "ttsStopTitle": {
+    "message": "Остановить озвучивание"
+  },
+  "deleteChatTitle": {
+    "message": "Удалить чат"
+  },
+  "unpinSidebarTitle": {
+    "message": "Открепить боковую панель"
+  },
+  "sdLabels": {
+    "message": "Метки Stable Diffusion"
+  },
+  "compareWithSecondModel": {
+    "message": "Сравнить со второй моделью"
+  },
+  "compareApi": {
+    "message": "Сравнить API"
+  },
+  "compareModel": {
+    "message": "Сравнить модель"
+  },
+  "themeDark": {
+    "message": "Тёмная"
+  },
+  "themeLight": {
+    "message": "Светлая"
+  },
+  "landscape": {
+    "message": "Альбомная"
+  },
+  "portrait": {
+    "message": "Портретная"
+  },
+  "tall": {
+    "message": "Высокий"
+  },
+  "standardLabel": {
+    "message": "Стандарт"
+  },
+  "compareImagesNotSupportedNotice": {
+    "message": "Примечание: $PROVIDER$ не поддерживает ввод изображений в этом режиме, поэтому сравнение будет выполнено только для основной модели.",
+    "placeholders": {
+      "provider": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportChatsTitle": {
+    "message": "Экспортировать чаты"
+  },
+  "importChatsTitle": {
+    "message": "Импортировать чаты"
+  },
+  "renameChatTitle": {
+    "message": "Переименовать чат"
+  },
+  "renameChatPrompt": {
+    "message": "Введите новое имя для чата:"
+  },
+  "favoriteChatTitle": {
+    "message": "Добавить чат в избранное"
+  },
+  "unfavoriteChatTitle": {
+    "message": "Убрать из избранного"
+  },
+  "chatRenamed": {
+    "message": "Название чата обновлено."
+  },
+  "chatFavorited": {
+    "message": "Чат добавлен в избранное."
+  },
+  "chatUnfavorited": {
+    "message": "Избранное удалено."
+  },
+  "exportCurrentChatTitle": {
+    "message": "Экспортировать текущий чат"
+  },
+  "retryLastPromptTitle": {
+    "message": "Повторить последний запрос"
+  },
+  "noPromptToRetry": {
+    "message": "Нет предыдущего запроса для повтора."
+  },
+  "retryingLastPrompt": {
+    "message": "Повторяем последний запрос..."
+  },
+  "modelsReloaded": {
+    "message": "Модели перезагружены."
+  },
+  "chatsExported": {
+    "message": "Чаты экспортированы."
+  },
+  "currentChatExported": {
+    "message": "Текущий чат экспортирован."
+  },
+  "chatsImported": {
+    "message": "Импортировано $COUNT$ чат(ов).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidImportFile": {
+    "message": "Некорректный файл импорта."
+  },
+  "xaiResolutionLabel": {
+    "message": "Разрешение (xAI)"
+  },
+  "xaiAspectRatioLabel": {
+    "message": "Соотношение сторон (xAI)"
+  },
+  "apiErrorPrefix": {
+    "message": "Ошибка API"
+  },
+  "unknownApiError": {
+    "message": "Неизвестная ошибка API"
+  },
+  "copyMessageBtn": {
+    "message": "Копировать"
+  },
+  "editPromptBtn": {
+    "message": "Редактировать"
+  },
+  "editingPromptNotice": {
+    "message": "Предыдущий запрос загружен для редактирования."
+  },
+  "exportFormatPrompt": {
+    "message": "Выберите формат экспорта: json, md или txt"
+  },
+  "invalidExportFormat": {
+    "message": "Недопустимый формат экспорта."
+  },
+  "geminiResolutionLabel": {
+    "message": "Разрешение (Gemini)"
+  },
+  "geminiAspectRatioLabel": {
+    "message": "Соотношение сторон (Gemini)"
+  },
+  "geminiGoogleSearchLabel": {
+    "message": "Google Search grounding"
+  },
+  "geminiImageSearchLabel": {
+    "message": "Также использовать поиск по изображениям"
+  },
+  "copyImageBtn": {
+    "message": "Копировать изображение"
+  },
+  "downloadPngBtn": {
+    "message": "Скачать PNG"
+  },
+  "downloadJpgBtn": {
+    "message": "Скачать JPG"
+  },
+  "imageCopied": {
+    "message": "Изображение скопировано."
+  },
+  "imageCopyFailed": {
+    "message": "Не удалось скопировать изображение."
+  },
+  "imageDownloaded": {
+    "message": "Изображение скачано."
+  },
+  "imageDownloadFailed": {
+    "message": "Не удалось скачать изображение."
+  },
+  "square": {
+    "message": "Квадратный"
+  },
+  "wide": {
+    "message": "Широкий"
+  }
+}

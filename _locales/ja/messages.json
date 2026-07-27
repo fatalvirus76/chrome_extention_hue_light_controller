@@ -1,0 +1,381 @@
+{
+  "appName": {
+    "message": "マルチAIチャットアシスタント"
+  },
+  "appDesc": {
+    "message": "複数のAIモデルとチャットし、画像を生成し、コンテンツを分析します。"
+  },
+  "pinSidebarTitle": {
+    "message": "サイドバーを固定"
+  },
+  "donateTitle": {
+    "message": "寄付"
+  },
+  "clearChatTitle": {
+    "message": "チャットをクリア"
+  },
+  "settingsTitleBtn": {
+    "message": "設定"
+  },
+  "settingsTitle": {
+    "message": "設定"
+  },
+  "newChatTitle": {
+    "message": "新しいチャット"
+  },
+  "themeLabel": {
+    "message": "テーマ"
+  },
+  "fontSizeLabel": {
+    "message": "フォントサイズ"
+  },
+  "apiProviderLabel": {
+    "message": "APIプロバイダー"
+  },
+  "modelLabel": {
+    "message": "モデル"
+  },
+  "reloadModelsTitle": {
+    "message": "モデルを再読み込み"
+  },
+  "contextWindowLabel": {
+    "message": "コンテキストウィンドウ"
+  },
+  "contextWindowPlaceholder": {
+    "message": "例: 4096"
+  },
+  "ollamaThinkLabel": {
+    "message": "思考プロセスを表示"
+  },
+  "ollamaContextLabel": {
+    "message": "Ollamaコンテキスト"
+  },
+  "systemPromptLabel": {
+    "message": "システムプロンプト"
+  },
+  "systemPromptPlaceholder": {
+    "message": "あなたは役立つアシスタントです..."
+  },
+  "imageApiLabel": {
+    "message": "画像プロバイダー"
+  },
+  "imageModelLabel": {
+    "message": "画像モデル"
+  },
+  "imageSizeLabel": {
+    "message": "サイズ"
+  },
+  "imageQualityLabel": {
+    "message": "品質"
+  },
+  "imageCountLabel": {
+    "message": "枚数"
+  },
+  "sdSteps": {
+    "message": "ステップ数"
+  },
+  "sdCfg": {
+    "message": "CFGスケール"
+  },
+  "sdWidth": {
+    "message": "幅"
+  },
+  "sdHeight": {
+    "message": "高さ"
+  },
+  "sdSampler": {
+    "message": "サンプラー"
+  },
+  "sdSeed": {
+    "message": "シード値"
+  },
+  "sdNegative": {
+    "message": "ネガティブプロンプト"
+  },
+  "imagePromptLabel": {
+    "message": "画像プロンプト"
+  },
+  "imagePromptPlaceholder": {
+    "message": "画像を説明してください..."
+  },
+  "createBtn": {
+    "message": "作成"
+  },
+  "thinking": {
+    "message": "思考中..."
+  },
+  "messageInputPlaceholder": {
+    "message": "メッセージを入力..."
+  },
+  "sendBtn": {
+    "message": "送信"
+  },
+  "saveBtn": {
+    "message": "設定を保存"
+  },
+  "donateBtc": {
+    "message": "ビットコイン (BTC) アドレス:"
+  },
+  "donateBch": {
+    "message": "ビットコインキャッシュ (BCH) アドレス:"
+  },
+  "donateEth": {
+    "message": "イーサリアム (ETH) アドレス:"
+  },
+  "copyAddress": {
+    "message": "コピー"
+  },
+  "loadingModels": {
+    "message": "モデルを読み込み中..."
+  },
+  "noModelsFound": {
+    "message": "モデルが見つかりません"
+  },
+  "imagePromptMissing": {
+    "message": "画像プロンプトを入力してください。"
+  },
+  "apiKeyMissingImage": {
+    "message": "このプロバイダーにはAPIキーが必要です。"
+  },
+  "screenshotTaken": {
+    "message": "スクリーンショットをキャプチャして添付しました。"
+  },
+  "textCopied": {
+    "message": "ページから $1 文字をコピーしました。"
+  },
+  "textCopyFailed": {
+    "message": "テキストのコピーに失敗しました。"
+  },
+  "getKeyLink": {
+    "message": "キーを取得"
+  },
+  "testBtn": {
+    "message": "テスト"
+  },
+  "testing": {
+    "message": "テスト中..."
+  },
+  "testSuccess": {
+    "message": "OK!"
+  },
+  "testError": {
+    "message": "エラー"
+  },
+  "settingsSaved": {
+    "message": "設定を保存しました！"
+  },
+  "confirmDelete": {
+    "message": "このチャットを削除してもよろしいですか？"
+  },
+  "confirmClear": {
+    "message": "チャット履歴を消去してもよろしいですか？"
+  },
+  "ollamaUrlLabel": {
+    "message": "Ollama URL"
+  },
+  "sdUrlLabel": {
+    "message": "Stable Diffusion URL"
+  },
+  "ai": {
+    "message": "AI"
+  },
+  "user": {
+    "message": "ユーザー"
+  },
+  "copy": {
+    "message": "コピー"
+  },
+  "copied": {
+    "message": "コピーしました"
+  },
+  "errorOccurred": {
+    "message": "エラーが発生しました"
+  },
+  "apiKeyMissing": {
+    "message": "APIキーがありません"
+  },
+  "languageLabel": {
+    "message": "言語"
+  },
+  "noModelsAvailable": {
+    "message": "利用可能なモデルがありません"
+  },
+  "pdfNotSupported": {
+    "message": "PDFはサポートされていません"
+  },
+  "ttsTitle": {
+    "message": "テキスト読み上げ"
+  },
+  "ttsStopTitle": {
+    "message": "読み上げを停止"
+  },
+  "deleteChatTitle": {
+    "message": "チャットを削除"
+  },
+  "unpinSidebarTitle": {
+    "message": "サイドバーの固定を解除"
+  },
+  "sdLabels": {
+    "message": "Stable Diffusion ラベル"
+  },
+  "compareWithSecondModel": {
+    "message": "2つ目のモデルと比較"
+  },
+  "compareApi": {
+    "message": "APIを比較"
+  },
+  "compareModel": {
+    "message": "モデルを比較"
+  },
+  "themeDark": {
+    "message": "ダーク"
+  },
+  "themeLight": {
+    "message": "ライト"
+  },
+  "landscape": {
+    "message": "横長"
+  },
+  "portrait": {
+    "message": "縦長"
+  },
+  "tall": {
+    "message": "縦長（高）"
+  },
+  "standardLabel": {
+    "message": "標準"
+  },
+  "compareImagesNotSupportedNotice": {
+    "message": "注意：このモードでは $PROVIDER$ は画像入力に対応していないため、比較は一次モデルのみで実行されます。",
+    "placeholders": {
+      "provider": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportChatsTitle": {
+    "message": "チャットをエクスポート"
+  },
+  "importChatsTitle": {
+    "message": "チャットをインポート"
+  },
+  "renameChatTitle": {
+    "message": "チャット名を変更"
+  },
+  "renameChatPrompt": {
+    "message": "チャットの新しい名前を入力してください:"
+  },
+  "favoriteChatTitle": {
+    "message": "チャットをお気に入りに追加"
+  },
+  "unfavoriteChatTitle": {
+    "message": "お気に入りを解除"
+  },
+  "chatRenamed": {
+    "message": "チャット名を更新しました。"
+  },
+  "chatFavorited": {
+    "message": "チャットをお気に入りに追加しました。"
+  },
+  "chatUnfavorited": {
+    "message": "お気に入りを解除しました。"
+  },
+  "exportCurrentChatTitle": {
+    "message": "現在のチャットをエクスポート"
+  },
+  "retryLastPromptTitle": {
+    "message": "直前のプロンプトを再実行"
+  },
+  "noPromptToRetry": {
+    "message": "再実行する前回のプロンプトがありません。"
+  },
+  "retryingLastPrompt": {
+    "message": "直前のプロンプトを再実行しています..."
+  },
+  "modelsReloaded": {
+    "message": "モデルを再読み込みしました。"
+  },
+  "chatsExported": {
+    "message": "チャットをエクスポートしました。"
+  },
+  "currentChatExported": {
+    "message": "現在のチャットをエクスポートしました。"
+  },
+  "chatsImported": {
+    "message": "$COUNT$ 件のチャットをインポートしました。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidImportFile": {
+    "message": "無効なインポートファイルです。"
+  },
+  "xaiResolutionLabel": {
+    "message": "解像度 (xAI)"
+  },
+  "xaiAspectRatioLabel": {
+    "message": "アスペクト比 (xAI)"
+  },
+  "apiErrorPrefix": {
+    "message": "APIエラー"
+  },
+  "unknownApiError": {
+    "message": "不明なAPIエラー"
+  },
+  "copyMessageBtn": {
+    "message": "コピー"
+  },
+  "editPromptBtn": {
+    "message": "編集"
+  },
+  "editingPromptNotice": {
+    "message": "以前のプロンプトを編集用に読み込みました。"
+  },
+  "exportFormatPrompt": {
+    "message": "エクスポート形式を選択してください: json、md、txt"
+  },
+  "invalidExportFormat": {
+    "message": "無効なエクスポート形式です。"
+  },
+  "geminiResolutionLabel": {
+    "message": "解像度 (Gemini)"
+  },
+  "geminiAspectRatioLabel": {
+    "message": "アスペクト比 (Gemini)"
+  },
+  "geminiGoogleSearchLabel": {
+    "message": "Google Search グラウンディング"
+  },
+  "geminiImageSearchLabel": {
+    "message": "画像検索も使用する"
+  },
+  "copyImageBtn": {
+    "message": "画像をコピー"
+  },
+  "downloadPngBtn": {
+    "message": "PNGをダウンロード"
+  },
+  "downloadJpgBtn": {
+    "message": "JPGをダウンロード"
+  },
+  "imageCopied": {
+    "message": "画像をコピーしました。"
+  },
+  "imageCopyFailed": {
+    "message": "画像をコピーできませんでした。"
+  },
+  "imageDownloaded": {
+    "message": "画像をダウンロードしました。"
+  },
+  "imageDownloadFailed": {
+    "message": "画像をダウンロードできませんでした。"
+  },
+  "square": {
+    "message": "正方形"
+  },
+  "wide": {
+    "message": "ワイド"
+  }
+}
