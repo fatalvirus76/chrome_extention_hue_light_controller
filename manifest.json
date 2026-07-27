@@ -1,64 +1,49 @@
 {
   "manifest_version": 3,
-  "name": "__MSG_appName__",
-  "version": "3.5",
-  "default_locale": "en",
-  "description": "__MSG_appDesc__",
-  "icons": {
-    "48": "icons/icon-48.png"
-  },
-  "action": {
-    "default_icon": "icons/icon-48.png",
-    "default_title": "Multi-AI Chat",
-    "default_popup": "popup.html"
-  },
-  "content_scripts": [
-    {
-      "matches": ["<all_urls>"],
-      "js": ["content_script.js"]
-    }
-  ],
-  "web_accessible_resources": [
-    {
-      "resources": [
-        "popup.html",
-        "popup.css",
-        "popup.js",
-        "loader.js",
-        "highlight.esm.js",
-        "atom-one-dark.min.css"
-      ],
-      "matches": [ "<all_urls>" ]
-    }
-  ],
-  "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'self'"
-  },
+  "name": "Hue Controller",
+  "version": "1.6.6",
+  "description": "Control your Philips Hue lights directly from your browser with a modern popup interface.",
   "permissions": [
     "storage",
-    "tabs",
-    "activeTab",
-    "scripting"
+    "scripting",
+    "alarms",
+    "notifications",
+    "tabs"
   ],
   "host_permissions": [
-    "http://*/*",
-    "https://*/*",
-    "https://api.openai.com/*",
-    "https://api.anthropic.com/*",
-    "https://generativelanguage.googleapis.com/*",
-    "https://api.x.ai/*",
-    "https://api.deepseek.com/*",
-    "https://api.mistral.ai/*",
-    "https://api.chatanywhere.tech/*",
-    "https://api.novita.ai/*",
-    "https://api.together.xyz/*",
-    "https://open.bigmodel.cn/*",
-    "https://openrouter.ai/*",
-    "https://api.perplexity.ai/*",
-    "https://api.siliconflow.cn/*",
-    "https://api.sambanova.ai/*",
-    "https://api.hyperbolic.xyz/*",
-    "https://router.huggingface.co/*",
-    "https://api.deepinfra.com/*"
-  ]
+    "https://discovery.meethue.com/*",
+    "http://*/api/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "images/icon16.png",
+      "48": "images/icon48.png",
+      "128": "images/icon128.png"
+    },
+    "default_title": "Hue Controller"
+  },
+  "icons": {
+    "16": "images/icon16.png",
+    "48": "images/icon48.png",
+    "128": "images/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "hue-all-on": {
+      "suggested_key": {
+        "default": "Alt+Shift+L"
+      },
+      "description": "Turn all Hue lights on"
+    },
+    "hue-all-off": {
+      "suggested_key": {
+        "default": "Alt+Shift+K"
+      },
+      "description": "Turn all Hue lights off"
+    }
+  }
 }
+
